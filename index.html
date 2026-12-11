@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>录制权限完整设计</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#24354b;font:14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1400px;margin:auto;padding:38px 35px 70px}h1{margin:2px 0;font-size:30px}p{color:#75869d}.eyebrow{color:#1677ff;font-weight:700;letter-spacing:2px;font-size:12px}h2{font-size:19px;margin:36px 0 13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #dfe7f0;border-radius:10px;overflow:hidden;box-shadow:0 7px 22px #1432540b}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.label{padding:11px 14px;font-weight:600}.label small{display:block;font-weight:400;color:#8898aa;margin-top:3px}.note{background:white;border:1px solid #dfe7f0;border-radius:8px;padding:15px 18px;color:#596d87;margin-top:30px}
-</style></head><body><main><div class="eyebrow">FANYA CLASSROOM · PERMISSION DESIGN</div><h1>录制文件权限完整设计</h1><p>点击画面查看对应状态。权限浮层、审批操作、申请与个人默认设置可交互。</p><div id="gallery"></div><div class="note">申请待处理时，申请人仅在录制详情页看到“申请已提交，请等待处理”；验证消息只在审批通过或拒绝后发出。拒绝后再次进入详情页仍可申请。</div></main><script>
+*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#24354b;font:14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1400px;margin:auto;padding:38px 35px 70px}h1{margin:2px 0;font-size:30px}p{color:#75869d}.eyebrow{color:#1677ff;font-weight:700;letter-spacing:2px;font-size:12px}h2{font-size:19px;margin:36px 0 13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{display:block;text-decoration:none;color:inherit;background:white;border:1px solid #dfe7f0;border-radius:10px;overflow:hidden;box-shadow:0 7px 22px #1432540b}.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.card.mobile img{aspect-ratio:3/4;object-fit:cover;object-position:top;background:#f7f8fa}.label{padding:11px 14px;font-weight:600}.label small{display:block;font-weight:400;color:#8898aa;margin-top:3px}.note{background:white;border:1px solid #dfe7f0;border-radius:8px;padding:15px 18px;color:#596d87;margin-top:30px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}main{padding:24px 18px}}@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body><main><div class="eyebrow">FANYA CLASSROOM · PERMISSION DESIGN</div><h1>录制文件权限完整设计</h1><p>PC 与移动端均可点击演示。按角色和流程打开对应页面，操作权限、申请与审批状态。</p><div id="gallery"></div><div class="note">申请待处理时，申请人仅在录制详情页看到“申请已提交，请等待处理”；验证消息只在审批通过或拒绝后发出。拒绝后再次进入详情页仍可申请。</div></main><script>
 const groups=[
  ['01　文件详情页权限与转发',[
   ['01-share.png','prototype.html?state=share','默认权限','仅自己和课堂创建人；链接关闭'],
@@ -24,8 +24,25 @@ const groups=[
  ['04　个人设置默认权限',[
   ['flow-screens/12-settings.png','flow.html?state=settings','默认设置','仅对以后生成的录制生效'],
   ['flow-screens/13-settings-on.png','flow.html?state=settings-on','默认开启链接','配置默认访问策略'],
-  ['flow-screens/14-settings-picker.png','flow.html?state=settings-picker','默认指定用户','为未来录制添加内部用户']]]
+  ['flow-screens/14-settings-picker.png','flow.html?state=settings-picker','默认指定用户','为未来录制添加内部用户']]],
+ ['05　移动端 · 播放与分享',[
+  ['mobile-screens/01-share.png','mobile-share.html?state=share','权限底部弹层','三横 → 转发；复制链接与继续转发'],
+  ['mobile-screens/02-permission.png','mobile-share.html?state=link','开启链接与指定用户','同单位可查看为默认策略'],
+  ['mobile-screens/03-plugin.png','mobile-share.html?state=plugin','转发选人插件','转发文件入口，权限保持不变']]],
+ ['06　移动端 · 访客访问',[
+  ['mobile-screens/05a-denied.png','mobile-access.html?state=denied','未开放','联系录制所属人开通'],
+  ['mobile-screens/05c-denied-org.png','mobile-access.html?state=denied-org','单位限制','显示开放的单位名称'],
+  ['mobile-screens/05-apply.png','mobile-access.html?state=apply','申请查看','申请理由可留空'],
+  ['mobile-screens/05b-pending.png','mobile-access.html?state=pending','待审批','详情页提示等待处理'],
+  ['mobile-screens/05d-allowed.png','mobile-access.html?state=allowed','可查看','直接进入录制播放']]],
+ ['07　移动端 · 验证消息',[
+  ['mobile-screens/06a-owner.png','mobile-messages.html?state=owner','录制所属人审批','同意或拒绝申请'],
+  ['mobile-screens/06b-applicant-approved.png','mobile-messages.html?state=applicant-approved','申请已通过','点击蓝字进入录制'],
+  ['mobile-screens/06c-applicant-rejected.png','mobile-messages.html?state=applicant-rejected','申请未通过','再次进入仍可申请']]],
+ ['08　移动端 · 默认设置',[
+  ['mobile-screens/04a-settings-entry.png','mobile-settings.html','设置页入口','在录制设置中进入默认权限'],
+  ['mobile-screens/04-settings.png','mobile-settings.html?state=detail','默认权限','仅对未来录制文件生效']]]
 ];
-document.getElementById('gallery').innerHTML=groups.map(([title,items])=>`<h2>${title}</h2><div class="grid">${items.map(([img,href,name,desc])=>`<a class="card" href="${href}"><img src="${img}" alt="${name}"><div class="label">${name}<small>${desc}</small></div></a>`).join('')}</div>`).join('');
+document.getElementById('gallery').innerHTML=groups.map(([title,items])=>`<h2>${title}</h2><div class="grid">${items.map(([img,href,name,desc])=>`<a class="card ${img.startsWith('mobile-screens/')?'mobile':''}" href="${href}"><img src="${img}" alt="${name}"><div class="label">${name}<small>${desc}</small></div></a>`).join('')}</div>`).join('');
 </script></body></html>
 
