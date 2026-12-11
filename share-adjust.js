@@ -1,0 +1,24 @@
+const priorDraw=draw;
+let selectedUserCount=0;
+policy='同单位可查看';
+mode='仅自己和课堂创建人';
+draw=function(state){
+ priorDraw(state);
+ if(state!=='share'&&state!=='ready')return;
+ const body=layer.querySelector('.pop-body');
+ const foot=layer.querySelector('.pop-foot');
+ if(!body||!foot)return;
+ const modes=['仅自己和课堂创建人','共建教师和助教可见','课堂参与人可见','指定用户可见'];
+ const policies=['同单位可查看','所有人可查看','同单位可申请权限查看','所有人可申请权限查看'];
+ body.innerHTML=`<section class="perm-section"><div class="perm-title">指定用户查看</div><div class="perm-control"><select class="share-select" id="scope-select" aria-label="指定用户查看范围">${modes.map(v=>`<option ${v===mode?'selected':''}>${v}</option>`).join('')}</select>${mode==='指定用户可见'?`<button class="btn add-user" id="add-user">＋ 添加${selectedUserCount?`（${selectedUserCount}）`:''}</button>`:''}</div></section><section class="perm-section link-section"><div class="perm-row"><div class="perm-title">通过链接查看</div><button class="toggle ${linkOn?'on':''}" id="link-toggle" role="switch" aria-checked="${linkOn}" aria-label="通过链接查看"></button></div>${linkOn?`<div class="policy-label">其他人访问权限</div><select class="share-select policy-select" id="policy-select" aria-label="其他人访问权限">${policies.map(v=>`<option ${v===policy?'selected':''}>${v}</option>`).join('')}</select>`:''}</section>`;
+ foot.innerHTML='<button class="copy-link" id="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l5-5M7.4 16.6l-1.5 1.5a3.5 3.5 0 0 1-5-5l5-5a3.5 3.5 0 0 1 5 0M16.6 7.4l1.5-1.5a3.5 3.5 0 0 1 5 5l-5 5a3.5 3.5 0 0 1-5 0"/></svg>复制链接</button><button class="forward-icon" id="forward-icon" aria-label="转发" title="转发"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v4C5 9 2 14 2 20c2.5-4 5.5-6 9-6v4l10-7-10-6Z"/></svg></button>';
+ body.querySelector('#scope-select').onchange=e=>{mode=e.target.value;draw(state)};
+ body.querySelector('#link-toggle').onclick=()=>{linkOn=!linkOn;draw(state)};
+ body.querySelector('#policy-select')?.addEventListener('change',e=>{policy=e.target.value;draw(state)});
+ body.querySelector('#add-user')?.addEventListener('click',()=>draw('picker'));
+ foot.querySelector('#copy-link').onclick=()=>showToast('链接已复制');
+ foot.querySelector('#forward-icon').onclick=()=>draw('plugin');
+};
+const initialState=new URLSearchParams(location.search).get('state');
+if(initialState==='selected')mode='指定用户可见';
+draw(initialState==='selected'?'share':initialState||current);
