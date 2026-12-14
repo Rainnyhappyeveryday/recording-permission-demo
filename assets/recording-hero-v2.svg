@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="340" viewBox="0 0 1440 340" role="img" aria-label="录制文件权限演示插画">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf4ff"/><stop offset="1" stop-color="#e8f8f5"/></linearGradient>
+    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#16466e"/><stop offset="1" stop-color="#0d233b"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#5683ab" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="1440" height="340" fill="url(#bg)"/>
+  <circle cx="1110" cy="80" r="170" fill="#d8ecff" opacity=".65"/>
+  <circle cx="1370" cy="302" r="176" fill="#d4f1e7" opacity=".8"/>
+  <path d="M0 298 Q420 250 730 326 T1440 292 V340 H0Z" fill="#dceaf9" opacity=".7"/>
+  <g filter="url(#shadow)">
+    <rect x="910" y="54" width="326" height="224" rx="20" fill="#fff"/>
+    <rect x="927" y="71" width="292" height="164" rx="12" fill="url(#screen)"/>
+    <path d="M965 195c40-60 77-60 111 0 39-66 80-71 111-20" fill="none" stroke="#35698f" stroke-width="3" opacity=".36"/>
+    <circle cx="1073" cy="147" r="34" fill="#f8fcff" opacity=".95"/>
+    <path d="m1065 129 27 18-27 18Z" fill="#2583e5"/>
+    <rect x="927" y="246" width="292" height="14" rx="7" fill="#e5eef7"/>
+    <rect x="927" y="246" width="126" height="14" rx="7" fill="#2a83e6"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1151" y="169" width="180" height="104" rx="18" fill="#fff"/>
+    <circle cx="1194" cy="207" r="17" fill="#d5eaff"/>
+    <path d="M1186 208a8 8 0 0 1 16 0v9h-16z" fill="#2982dd"/>
+    <rect x="1222" y="196" width="86" height="9" rx="4" fill="#d2deeb"/>
+    <rect x="1222" y="215" width="59" height="8" rx="4" fill="#e4ebf4"/>
+    <rect x="1175" y="242" width="127" height="8" rx="4" fill="#eef2f7"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="835" y="167" width="84" height="91" rx="18" fill="#fff"/>
+    <rect x="856" y="196" width="42" height="38" rx="9" fill="#42bd9b"/>
+    <path d="M867 196v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#42bd9b" stroke-width="7"/>
+    <circle cx="877" cy="215" r="4" fill="#fff"/>
+  </g>
+  <path d="M914 103c-35-14-53-8-67 17" fill="none" stroke="#6cb6ed" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 9"/>
+  <circle cx="849" cy="118" r="7" fill="#6cb6ed"/>
+</svg>
