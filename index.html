@@ -4,13 +4,16 @@
 const groups=[
  ['01　文件详情页权限与转发',[
   ['01-share.png','prototype.html?state=share','默认权限','仅自己和课堂创建人；链接关闭'],
-  ['02-selected.png','prototype.html?state=selected','指定用户可见','出现“添加”，调用选人插件'],
+  ['02-selected.png','prototype.html?state=selected','指定用户可见','圆形加号调用选人插件'],
+  ['06-selected-users.png','prototype.html?state=selected-users','头像回显','选人后在分享弹窗展示头像'],
+  ['07-assigned-users.png','prototype.html?state=assigned','已指定用户','查看创建者、移除用户或继续添加'],
   ['03-ready.png','prototype.html?state=ready','开启链接','默认同单位可查看'],
   ['05-picker.png','prototype.html?state=picker','内部用户选择','按 UID 添加指定用户'],
   ['04-plugin.png','prototype.html?state=plugin','原转发插件','转发受权限保护的文件入口']]],
  ['02　历史记录列表转发',[
   ['history-screens/01-list.png','history.html','我的录制列表','三点菜单中选择转发'],
-  ['history-screens/02-share.png','history.html?state=share','居中分享弹窗','与详情页一致的权限、复制链接和转发']]],
+  ['history-screens/02-share.png','history.html?state=share','居中分享弹窗','与详情页一致的权限、复制链接和转发'],
+  ['history-screens/03-assigned.png','history.html?state=assigned','居中管理用户','查看创建者、移除用户或继续添加']]],
  ['03　访问者看到的页面',[
   ['flow-screens/01-allowed.png','flow.html?state=allowed','直接播放','命中直接权限或分享策略'],
   ['flow-screens/02-login.png','flow.html?state=login','先登录','核对课堂身份和单位'],
@@ -31,6 +34,8 @@ const groups=[
  ['06　移动端 · 播放与分享',[
   ['mobile-screens/01-share.png','mobile-share.html?state=share','权限底部弹层','三横 → 转发；复制链接与继续转发'],
   ['mobile-screens/02-permission.png','mobile-share.html?state=link','开启链接与指定用户','同单位可查看为默认策略'],
+  ['mobile-screens/07-selected-users.png','mobile-share.html?state=selected','指定用户头像回显','点击头像查看已指定用户'],
+  ['mobile-screens/08-assigned-list.png','mobile-share.html?state=assigned','移动端已指定用户','移除用户或继续添加'],
   ['mobile-screens/03-plugin.png','mobile-share.html?state=plugin','转发选人插件','转发文件入口，权限保持不变']]],
  ['07　移动端 · 访客访问',[
   ['mobile-screens/05a-denied.png','mobile-access.html?state=denied','未开放','联系录制所属人开通'],
@@ -46,7 +51,9 @@ const groups=[
   ['mobile-screens/04a-settings-entry.png','mobile-settings.html','一级设置页','直接展示默认权限和链接开关'],
   ['mobile-screens/04-settings.png','mobile-settings.html?state=scope','指定用户查看','进入二级页选择四种查看范围'],
   ['mobile-screens/04b-settings-policy.png','mobile-settings.html?state=policy','其他人访问权限','进入二级页选择四种链接策略'],
-  ['mobile-screens/04c-settings-on.png','mobile-settings.html?state=on','开启链接后','当前配置立即生效']]]
+  ['mobile-screens/04c-settings-on.png','mobile-settings.html?state=on','开启链接后','当前配置立即生效'],
+  ['mobile-screens/04d-settings-picker.png','mobile-settings.html?state=picker','指定用户选择','选中后回显到用户列表'],
+  ['mobile-screens/04e-settings-assigned.png','mobile-settings.html?state=assigned','默认指定用户列表','查看创建者、移除和继续添加']]]
 ];
 document.getElementById('gallery').innerHTML=groups.map(([title,items])=>`<h2>${title}</h2><div class="grid">${items.map(([img,href,name,desc])=>`<a class="card ${img.startsWith('mobile-screens/')?'mobile':''}" href="${href}"><img src="${img}" alt="${name}"><div class="label">${name}<small>${desc}</small></div></a>`).join('')}</div>`).join('');
 </script></body></html>
