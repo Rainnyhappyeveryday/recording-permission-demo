@@ -1,7 +1,9 @@
 let state=new URLSearchParams(location.search).get('state')||'denied';
 if(state==='rejected-access')state='apply';
 let settingsMode='仅自己和课堂创建人',settingsPolicy='同单位可查看',settingsReturnState='settings';
+let settingsUsers=[],settingsPickerReturn='settings';
 if(state==='settings-picker')settingsMode='指定用户可见';
+if(state==='settings-users'){settingsMode='指定用户可见';settingsUsers=['李明','王静']}
 const root=document.getElementById('flow');
 function go(next){state=next==='rejected-access'?'apply':next;history.replaceState(null,'','?state='+state);render()}
 const player=()=>'<img class="player" src="assets/current-player.png" alt="录制文件播放页">';
@@ -20,10 +22,17 @@ function applicantMessage(result='approved'){
  const approved=result==='approved';
  return messageShell(`<div class="msg-card"><span class="msg-avatar">张</span><div class="msg-content"><div class="msg-person">张明</div><div class="msg-date">2026-12-11 11:05</div><p class="msg-result">您对<span class="file clickable" onclick="go('${approved?'allowed':'apply'}')">「超级黑板」</span>录制文件的查看申请${approved?'已通过':'未通过'}。</p></div><div class="msg-status">${approved?'已同意':'已拒绝'}</div></div>`);
 }
+function openSettingsPicker(returnTo='settings'){settingsPickerReturn=returnTo;if(state==='settings'||state==='settings-on')settingsReturnState=state;go('settings-picker')}
+function openSettingsUsers(){settingsReturnState=state;go('settings-users')}
+function removeSettingsUser(name){settingsUsers=settingsUsers.filter(user=>user!==name);render()}
+function saveSettingsUsers(){settingsUsers=[...root.querySelectorAll('.settings-person input:checked')].map(input=>input.value);go(settingsPickerReturn==='users'?'settings-users':settingsReturnState)}
+function settingsUserControl(){return settingsUsers.length?`<button class="settings-avatars" onclick="openSettingsUsers()" aria-label="查看已指定用户">${settingsUsers.slice(0,3).map(name=>`<i class="settings-avatar">${name[0]}</i>`).join('')}<span>共${settingsUsers.length}人 ›</span></button>`:`<button class="settings-plus" onclick="openSettingsPicker('settings')" aria-label="添加指定用户">＋</button>`}
+function settingsUsersDialog(){return `<div class="settings-overlay"></div><div class="settings-users-dialog"><div class="settings-dialog-head"><button onclick="go(settingsReturnState)">‹</button><h2>已指定用户（${settingsUsers.length}）</h2><button onclick="go(settingsReturnState)">×</button></div><div class="settings-people"><div class="settings-person"><span class="settings-avatar creator">冯</span>冯雨晴 <small class="creator-tag">创建者</small></div>${settingsUsers.map(name=>`<div class="settings-person"><span class="settings-avatar">${name[0]}</span>${name}<button class="remove-user" onclick="removeSettingsUser('${name}')">移除</button></div>`).join('')}</div><div class="settings-dialog-foot"><button onclick="openSettingsPicker('users')">＋ 添加指定用户</button></div></div>`}
+function settingsPickerDialog(){const people=[['李明','教师'],['王静','助教'],['陈晨','参与人'],['周雅','参与人']];return `<div class="settings-overlay"></div><div class="settings-picker"><h2>添加默认指定用户</h2><p>选择后将应用于今后生成的录制文件。</p>${people.map(([name,role])=>`<label class="settings-person"><input type="checkbox" value="${name}" ${settingsUsers.includes(name)?'checked':''}><span class="settings-avatar">${name[0]}</span>${name}　·　${role}</label>`).join('')}<div class="picker-actions"><button class="btn" onclick="go(settingsPickerReturn==='users'?'settings-users':settingsReturnState)">取消</button><button class="btn primary" onclick="saveSettingsUsers()">确定</button></div></div>`}
 function settingsScreen(on=false){
  const modes=['仅自己和课堂创建人','共建教师和助教可见','课堂参与人可见','指定用户可见'];
  const policies=['同单位可查看','所有人可查看','同单位可申请权限查看','所有人可申请权限查看'];
- return `<div class="screen settings"><div class="settings-top">设置</div><div class="settings-layout"><nav class="settings-nav"><div class="navitem">⚙　常规设置</div><div class="navitem">▣　视频</div><div class="navitem">◖　音频</div><div class="navitem active">◎　录制与回放</div><div class="navitem">▤　字幕</div><div class="navitem">♙　账号安全与隐私</div></nav><main class="settings-main"><h2>录制与回放</h2><p class="desc">管理由你录制的文件的默认查看权限</p><div class="settings-panel"><h3>默认录制权限</h3><p class="desc">仅对以后生成的录制文件生效；已生成文件在各自详情页调整。</p><div class="settings-row"><span>指定用户查看</span><select aria-label="默认指定用户查看">${modes.map(x=>`<option>${x}</option>`).join('')}</select></div><div class="settings-row"><span>通过链接查看</span><button class="toggle ${on?'on':''}" role="switch" aria-checked="${on}" onclick="go('${on?'settings':'settings-on'}')"></button></div>${on?`<div class="settings-row"><span>其他人访问权限</span><select aria-label="默认链接访问权限">${policies.map(x=>`<option>${x}</option>`).join('')}</select></div>`:''}<div class="settings-tip">课堂创建人始终可查看相关录制文件。指定用户与审批通过用户按文件 UID 授权。</div></div><div class="settings-bottom"><button class="btn primary" onclick="this.textContent='已保存'">保存默认设置</button></div></main></div></div>`;
+ return `<div class="screen settings"><div class="settings-top">设置</div><div class="settings-layout"><nav class="settings-nav"><div class="navitem">⚙　常规设置</div><div class="navitem">▣　视频</div><div class="navitem">◖　音频</div><div class="navitem active">◎　录制与回放</div><div class="navitem">▤　字幕</div><div class="navitem">♙　账号安全与隐私</div></nav><main class="settings-main"><h2>录制与回放</h2><div class="settings-panel"><h3>默认录制权限</h3><p class="desc">仅对以后生成的录制文件生效；已生成文件在各自详情页调整。</p><div class="settings-row"><span>指定用户查看</span><select aria-label="默认指定用户查看">${modes.map(x=>`<option>${x}</option>`).join('')}</select>${settingsMode==='指定用户可见'?settingsUserControl():''}</div><div class="settings-row"><span>通过链接查看</span><button class="toggle ${on?'on':''}" role="switch" aria-checked="${on}" onclick="go('${on?'settings':'settings-on'}')"></button></div>${on?`<div class="settings-row child"><span>其他用户访问权限</span><select aria-label="默认链接访问权限">${policies.map(x=>`<option>${x}</option>`).join('')}</select></div>`:''}</div></main></div></div>`;
 }
 function render(){
  let html='';
@@ -41,19 +50,16 @@ function render(){
   case 'applicant-rejected':html=applicantMessage('rejected');break;
   case 'settings':html=settingsScreen(false);break;
   case 'settings-on':html=settingsScreen(true);break;
-  case 'settings-picker':html=settingsScreen(settingsReturnState==='settings-on')+'<div class="settings-overlay"></div><div class="settings-picker"><h2>添加默认指定用户</h2><p>仅选择系统内部用户。新录制文件生成时自动加入查看名单。</p><label><input type="checkbox" checked> 李明　·　教师</label><label><input type="checkbox"> 王静　·　助教</label><div class="picker-actions"><button class="btn" onclick="go(settingsReturnState)">取消</button><button class="btn primary" onclick="go(settingsReturnState)">确定</button></div></div>';break;
+  case 'settings-picker':html=settingsScreen(settingsReturnState==='settings-on')+settingsPickerDialog();break;
+  case 'settings-users':html=settingsScreen(settingsReturnState==='settings-on')+settingsUsersDialog();break;
   default:html=accessCard('⊘','暂无访问权限','该录制文件未向你开放。','');
  }
  root.innerHTML=html;
- if(state==='settings-picker')root.querySelector('[aria-label="默认指定用户查看"]').value=settingsMode;
+ if(state==='settings-picker'||state==='settings-users')root.querySelector('[aria-label="默认指定用户查看"]').value=settingsMode;
  if(state==='settings'||state==='settings-on'){
   const scope=root.querySelector('[aria-label="默认指定用户查看"]');
   scope.value=settingsMode;
   scope.onchange=e=>{settingsMode=e.target.value;render()};
-  if(settingsMode==='指定用户可见'){
-   scope.insertAdjacentHTML('afterend','<button class="btn" id="settings-add-user">添加</button>');
-   root.querySelector('#settings-add-user').onclick=()=>{settingsReturnState=state;go('settings-picker')};
-  }
   const policySelect=root.querySelector('[aria-label="默认链接访问权限"]');
   if(policySelect){policySelect.value=settingsPolicy;policySelect.onchange=e=>settingsPolicy=e.target.value}
  }

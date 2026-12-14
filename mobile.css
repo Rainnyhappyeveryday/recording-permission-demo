@@ -94,3 +94,4 @@
 .add-more{border:0;background:none;color:#273445;font-size:14px;padding:8px 0}
 .picker-page{padding:15px}.picker-page .search{margin-bottom:10px}.picker-page .picker-item{background:#fff;padding:11px;border-bottom:1px solid #eef0f3}
 .mobile-player .sheet-body .assigned-list{margin:0}
+.assign-title{display:flex;align-items:center;gap:8px;min-width:0}.chosen-scope{font-size:12px;color:#7d8a9b;white-space:nowrap}.assign-line .assign-title{justify-content:space-between}.settings-row .assign-title{justify-content:space-between}.policy-child{padding-left:33px!important;font-size:13px!important}.policy-child>span:first-child{font-size:13px;color:#6d7b8e}.policy-child .choice-value{font-size:12px}.native-link .policy-child{padding-left:33px!important}
