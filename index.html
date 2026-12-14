@@ -8,40 +8,45 @@ const groups=[
   ['03-ready.png','prototype.html?state=ready','开启链接','默认同单位可查看'],
   ['05-picker.png','prototype.html?state=picker','内部用户选择','按 UID 添加指定用户'],
   ['04-plugin.png','prototype.html?state=plugin','原转发插件','转发受权限保护的文件入口']]],
- ['02　访问者看到的页面',[
+ ['02　历史记录列表转发',[
+  ['history-screens/01-list.png','history.html','我的录制列表','三点菜单中选择转发'],
+  ['history-screens/02-share.png','history.html?state=share','居中分享弹窗','与详情页一致的权限、复制链接和转发']]],
+ ['03　访问者看到的页面',[
   ['flow-screens/01-allowed.png','flow.html?state=allowed','直接播放','命中直接权限或分享策略'],
   ['flow-screens/02-login.png','flow.html?state=login','先登录','核对课堂身份和单位'],
   ['flow-screens/03-denied.png','flow.html?state=denied','未开放','提示联系录制所属人真实姓名'],
   ['flow-screens/04-denied-org.png','flow.html?state=denied-org','单位限制','提示开放的单位名称'],
   ['flow-screens/05-apply.png','flow.html?state=apply','申请查看','只显示申请理由，可留空'],
   ['flow-screens/06-pending.png','flow.html?state=pending','等待处理','仅在详情页展示']]],
- ['03　验证消息中的审批与结果',[
+ ['04　验证消息中的审批与结果',[
   ['flow-screens/07-owner.png','flow.html?state=owner','录制所属人处理申请','查看头像、申请信息、理由和时间'],
   ['flow-screens/08-owner-approved.png','flow.html?state=owner-approved','录制所属人已同意','操作位置变为“已同意”'],
   ['flow-screens/09-owner-rejected.png','flow.html?state=owner-rejected','录制所属人已拒绝','操作位置变为“已拒绝”'],
   ['flow-screens/10-applicant-approved.png','flow.html?state=applicant-approved','申请通过通知','点击蓝色课堂名称进入录制'],
   ['flow-screens/11-applicant-rejected.png','flow.html?state=applicant-rejected','申请拒绝通知','点击蓝色课堂名称重新申请']]],
- ['04　个人设置默认权限',[
+ ['05　个人设置默认权限',[
   ['flow-screens/12-settings.png','flow.html?state=settings','默认设置','仅对以后生成的录制生效'],
   ['flow-screens/13-settings-on.png','flow.html?state=settings-on','默认开启链接','配置默认访问策略'],
   ['flow-screens/14-settings-picker.png','flow.html?state=settings-picker','默认指定用户','为未来录制添加内部用户']]],
- ['05　移动端 · 播放与分享',[
+ ['06　移动端 · 播放与分享',[
   ['mobile-screens/01-share.png','mobile-share.html?state=share','权限底部弹层','三横 → 转发；复制链接与继续转发'],
   ['mobile-screens/02-permission.png','mobile-share.html?state=link','开启链接与指定用户','同单位可查看为默认策略'],
   ['mobile-screens/03-plugin.png','mobile-share.html?state=plugin','转发选人插件','转发文件入口，权限保持不变']]],
- ['06　移动端 · 访客访问',[
+ ['07　移动端 · 访客访问',[
   ['mobile-screens/05a-denied.png','mobile-access.html?state=denied','未开放','联系录制所属人开通'],
   ['mobile-screens/05c-denied-org.png','mobile-access.html?state=denied-org','单位限制','显示开放的单位名称'],
   ['mobile-screens/05-apply.png','mobile-access.html?state=apply','申请查看','申请理由可留空'],
   ['mobile-screens/05b-pending.png','mobile-access.html?state=pending','待审批','详情页提示等待处理'],
   ['mobile-screens/05d-allowed.png','mobile-access.html?state=allowed','可查看','直接进入录制播放']]],
- ['07　移动端 · 验证消息',[
+ ['08　移动端 · 验证消息',[
   ['mobile-screens/06a-owner.png','mobile-messages.html?state=owner','录制所属人审批','同意或拒绝申请'],
   ['mobile-screens/06b-applicant-approved.png','mobile-messages.html?state=applicant-approved','申请已通过','点击蓝字进入录制'],
   ['mobile-screens/06c-applicant-rejected.png','mobile-messages.html?state=applicant-rejected','申请未通过','再次进入仍可申请']]],
- ['08　移动端 · 默认设置',[
-  ['mobile-screens/04a-settings-entry.png','mobile-settings.html','设置页入口','在录制设置中进入默认权限'],
-  ['mobile-screens/04-settings.png','mobile-settings.html?state=detail','默认权限','仅对未来录制文件生效']]]
+ ['09　移动端 · 默认设置',[
+  ['mobile-screens/04a-settings-entry.png','mobile-settings.html','一级设置页','直接展示默认权限和链接开关'],
+  ['mobile-screens/04-settings.png','mobile-settings.html?state=scope','指定用户查看','进入二级页选择四种查看范围'],
+  ['mobile-screens/04b-settings-policy.png','mobile-settings.html?state=policy','其他人访问权限','进入二级页选择四种链接策略'],
+  ['mobile-screens/04c-settings-on.png','mobile-settings.html?state=on','开启链接后','当前配置立即生效']]]
 ];
 document.getElementById('gallery').innerHTML=groups.map(([title,items])=>`<h2>${title}</h2><div class="grid">${items.map(([img,href,name,desc])=>`<a class="card ${img.startsWith('mobile-screens/')?'mobile':''}" href="${href}"><img src="${img}" alt="${name}"><div class="label">${name}<small>${desc}</small></div></a>`).join('')}</div>`).join('');
 </script></body></html>

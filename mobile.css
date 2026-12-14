@@ -59,3 +59,22 @@
 .mobile-player .forward-btn svg{width:24px;height:24px}
 .mobile-player .picker{border-radius:24px 24px 0 0;background:#f5f5f7}
 .mobile-player .picker h2{font-size:19px}
+.settings-section .default-heading{padding-top:18px;border-top:1px solid #f0f1f3}
+.choice-row{width:100%;border:0;background:#fff;text-align:left;cursor:pointer}
+.choice-row:active,.option-row:active{background:#f2f7ff}
+.choice-value{display:flex;align-items:center;gap:7px;color:#858d99;font-size:13px;text-align:right;max-width:58%;line-height:1.4}
+.choice-value .chev{flex:none;line-height:1;font-size:21px}
+.add-row{width:100%;border:0;background:#fff;text-align:left;color:#1677ff}
+.option-page{padding-top:14px}
+.option-list{background:#fff;border-radius:12px;overflow:hidden;margin:0 15px}
+.option-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:57px;padding:13px 17px;border:0;border-bottom:1px solid #f0f1f3;background:#fff;text-align:left;color:#26313f;font-size:15px}
+.option-row:last-child{border-bottom:0}
+.option-radio{width:19px;height:19px;border:1.5px solid #c8cdd5;border-radius:50%;flex:none}
+.option-radio.checked{border:5px solid #1683f8}
+.native-permission>.choice-row{padding:0;min-height:36px;font-size:15px}
+.native-permission>.choice-row .choice-value{max-width:62%;font-size:13px}
+.native-permission>.add{border:0;border-radius:9px;background:#eef5ff;color:#1677e9;padding:9px 12px;margin-top:9px}
+.native-link .choice-row{padding-left:33px;margin-top:7px}
+.mobile-player .sheet-body .option-list{margin:0}
+.choice-footer{justify-content:flex-start}
+.choice-footer button{border:0;background:none;color:#1677ff;font-size:14px}
